@@ -1,0 +1,42 @@
+name: Run Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        python-version: ["3.8", "3.10", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Test Celsius to Fahrenheit
+        run: |
+          output=$(printf "25\nC\n" | python py-temperature-converter.py)
+          echo "$output"
+          echo "$output" | grep -q "77.00°F"
+
+      - name: Test Fahrenheit to Celsius
+        run: |
+          output=$(printf "68\nF\n" | python py-temperature-converter.py)
+          echo "$output"
+          echo "$output" | grep -q "20.00℃"
+
+      - name: Test invalid unit
+        run: |
+          output=$(printf "100\nK\n" | python py-temperature-converter.py)
+          echo "$output"
+          echo "$output" | grep -q "X Invalid unit"
