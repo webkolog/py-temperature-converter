@@ -4,7 +4,6 @@
 [![Python: 3.x](https://img.shields.io/badge/Python-3.x-blue.svg)](https://www.python.org/)
 [![CI](https://github.com/webkolog/py-temperature-converter/actions/workflows/python-tests.yml/badge.svg)](https://github.com/webkolog/py-temperature-converter/actions)
 [![Run Tests](https://github.com/webkolog/py-temperature-converter/actions/workflows/test.yml/badge.svg)](https://github.com/webkolog/py-temperature-converter/actions)
-[![Latest Stable Version](https://img.shields.io/github/v/release/webkolog/py-temperature-converter?color=blue)](https://github.com/webkolog/py-temperature-converter/releases)
 [![Latest Release](https://img.shields.io/github/v/release/webkolog/py-temperature-converter?color=blue)](https://github.com/webkolog/py-temperature-converter/releases)
 
 
